@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>抽象派大冒险</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- 侧边栏 -->
+    <aside id="sidebar">
+        <header id="story-header">
+            <h1 id="story-title">抽象派大冒险</h1>
+            <p id="story-subtitle">狗粉丝的Qunqun迁徙记</p>
+        </header>
+
+        <nav id="menu">
+            <ul>
+                <li id="menu-saves"><a href="javascript:void(0)" onclick="game.showSaveMenu()">📁 存档/读档</a></li>
+                <li id="menu-restart"><a href="javascript:void(0)" onclick="game.restart()">🔄 重新开始</a></li>
+                <li id="menu-theme"><a href="javascript:void(0)" onclick="game.toggleTheme()">🌓 切换主题</a></li>
+            </ul>
+        </nav>
+
+        <div id="stats">
+            <h3>状态面板</h3>
+            <div class="stat-item">
+                <span class="stat-label">🍀 幸运值</span>
+                <div class="stat-bar">
+                    <div class="stat-fill luck" id="luck-bar"></div>
+                </div>
+                <span class="stat-value" id="luck-value">50</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">💰 财富值</span>
+                <div class="stat-bar">
+                    <div class="stat-fill wealth" id="wealth-bar"></div>
+                </div>
+                <span class="stat-value" id="wealth-value">50</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">⭐ 名望值</span>
+                <div class="stat-bar">
+                    <div class="stat-fill fame" id="fame-bar"></div>
+                </div>
+                <span class="stat-value" id="fame-value">50</span>
+            </div>
+        </div>
+
+        <div id="chapter-info">
+            <p>📖 章节: <span id="chapter-name">序章</span></p>
+            <p>🎲 选择次数: <span id="choice-count">0</span></p>
+        </div>
+
+        <footer id="credits">
+            <p>抽象派大冒险 v1.0</p>
+            <p>2019年12月 · Qunqun</p>
+        </footer>
+    </aside>
+
+    <!-- 主内容区域 -->
+    <main id="main-content">
+        <div id="passage-container">
+            <article id="passage">
+                <div id="passage-title"></div>
+                <div id="passage-text"></div>
+            </article>
+            <div id="choices"></div>
+        </div>
+    </main>
+
+    <!-- 存档弹窗 -->
+    <div id="modal-overlay" class="hidden">
+        <div id="modal">
+            <div id="modal-header">
+                <h2 id="modal-title">存档管理</h2>
+                <button id="modal-close" onclick="game.closeModal()">✕</button>
+            </div>
+            <div id="modal-content">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 通知提示 -->
+    <div id="notification" class="hidden"></div>
+
+    <script src="story.js"></script>
+    <script src="game.js"></script>
+</body>
+</html>
